@@ -720,6 +720,24 @@ h1 {
     background: rgba(0, 240, 255, 0.1);
 }
 
+.tech-eco-icon {
+    height: 36px;
+    width: auto;
+    max-width: 100px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tech-eco-icon:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 15px rgba(0, 240, 255, 0.3);
+    z-index: 2;
+}
+
 /* Certifications & Achievements */
 .cert-card {
     transition: transform 0.2s;

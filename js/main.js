@@ -144,7 +144,6 @@ function initAnimations() {
             start: "top 80%",
         },
         y: 40,
-        opacity: 0,
         duration: 0.5,
         stagger: 0.1
     });
