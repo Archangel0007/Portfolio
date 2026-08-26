@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S. Navaneetha Krishnan | Software Engineer | GenAI & Agentic AI</title>
+    <meta name="description"
+        content="Portfolio of S. Navaneetha Krishnan, a Software Engineer specializing in GenAI, Agentic AI, Python, and Cloud technologies.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Background Canvas for Particles/Network -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand font-monospace" href="#hero">
+                <span class="text-accent">&gt;_</span>SNK
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="vh-100 d-flex align-items-center position-relative">
+        <!-- Interactive System Background -->
+        <div class="hero-system-container" id="hero-system-container">
+            <canvas id="hero-system-canvas"></canvas>
+            <!-- DOM Nodes for clickability; JS will position these -->
+            <div id="hero-nodes-wrapper"></div>
+        </div>
+
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content z-1">
+                    <h2 class="h5 text-accent font-monospace mb-3">System Initialized. Welcome.</h2>
+                    <h1 class="display-3 fw-bold text-white mb-4">Building Intelligent Systems with <span
+                            class="text-gradient">Code & AI</span></h1>
+                    <h3 class="h4 text-light-gray mb-4">I'm S. Navaneetha Krishnan</h3>
+                    <p class="lead text-accent mb-5">Software Engineer | GenAI | Agentic AI | Python | Cloud</p>
+
+                    <div class="hero-actions d-flex gap-3 flex-wrap">
+                        <a href="#projects" class="btn btn-accent btn-lg">View Systems</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg">Deploy Contact</a>
+                        <a href="assets/resume.pdf" class="btn btn-ghost btn-lg" target="_blank"><i
+                                class="bi bi-download me-2"></i>Resume</a>
+                    </div>
+
+                    <div class="social-links mt-5 d-flex gap-4">
+                        <a href="https://github.com/Archangel0007" target="_blank" class="social-icon"><i
+                                class="bi bi-github fs-3"></i></a>
+                        <a href="https://linkedin.in/navaneetha-krishnan-s" target="_blank" class="social-icon"><i
+                                class="bi bi-linkedin fs-3"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block z-1">
+                    <!-- The visual is now handled absolutely behind the content -->
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <p class="small text-accent mt-2 font-monospace">Scroll to explore</p>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-section">
+        <div class="container">
+            <div class="section-header mb-5">
+                <h2 class="display-5 fw-bold text-white">Identity<span class="text-accent">.</span></h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <p class="lead text-accent">
+                        I am a Software Engineer driven by the potential of intelligent systems.
+                        My focus lies at the intersection of traditional software engineering and cutting-edge
+                        Artificial Intelligence.
+                    </p>
+                    <p class="text-white">
+                        I build scalable architectures, harness the reasoning capabilities of Generative AI, and
+                        orchestrate Agentic AI systems to solve complex automation challenges. Whether designing robust
+                        data ingestion pipelines in the cloud or validating sophisticated claims through LLM reasoning,
+                        my goal is to engineer systems that think, adapt, and deliver measurable impact.
+                    </p>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="about-pipeline glass-panel p-4 rounded-4">
+                        <div class="pipeline-node" data-delay="0">Software Engineering</div>
+                        <div class="pipeline-connector"><i class="bi bi-arrow-down text-accent"></i></div>
+                        <div class="pipeline-node" data-delay="0.2">AI / ML</div>
+                        <div class="pipeline-connector"><i class="bi bi-arrow-down text-accent"></i></div>
+                        <div class="pipeline-node" data-delay="0.4">Generative AI</div>
+                        <div class="pipeline-connector"><i class="bi bi-arrow-down text-accent"></i></div>
+                        <div class="pipeline-node" data-delay="0.6">Agentic Systems</div>
+                        <div class="pipeline-connector"><i class="bi bi-arrow-down text-accent"></i></div>
+                        <div class="pipeline-node" data-delay="0.8">Cloud Deployment</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-section bg-darker">
+        <div class="container">
+            <div class="section-header mb-5 text-center">
+                <h2 class="display-5 fw-bold text-white">Experience<span class="text-accent">.</span></h2>
+                <p class="text-accent font-monospace">Professional Engineering & Internships</p>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <!-- Innova Solutions -->
+                <div class="timeline-item active-role row">
+                    <div class="col-md-5 text-md-end timeline-date pe-md-5">
+                        <h4 class="text-white">Aug 2025 - Present</h4>
+                        <p class="text-accent font-monospace">Hyderabad, Telangana</p>
+                    </div>
+                    <div class="col-md-2 timeline-marker d-none d-md-flex justify-content-center">
+                        <div class="marker pulse"></div>
+                    </div>
+                    <div class="col-md-5 timeline-content ps-md-5 mb-5">
+                        <div class="glass-panel p-4 rounded-4 interactive-card">
+                            <h3 class="h4 text-white">Junior Software Engineer</h3>
+                            <h5 class="text-accent mb-4">Innova Solutions | Python, GCP, ADK</h5>
+
+                            <!-- PIRA -->
+                            <div class="system-module mb-4" onclick="toggleSystemArchitecture('pira-arch')">
+                                <h6
+                                    class="text-accent d-flex align-items-center justify-content-between cursor-pointer">
+                                    <span><i class="bi bi-cpu me-2"></i> PIRA Claims Automation</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </h6>
+                                <p class="small text-light-gray mt-2 mb-2">Developed a GenAI and Agentic AI-based
+                                    insurance claims validation system achieving 92% validation accuracy.</p>
+                                <div class="tech-tags mb-3">
+                                    <span class="tech-tag">GenAI</span><span class="tech-tag">Agentic AI</span><span
+                                        class="tech-tag">GCP Vertex AI</span><span class="tech-tag">ADK</span>
+                                </div>
+
+                                <div id="pira-arch" class="system-architecture d-none p-3 rounded-3 mt-3">
+                                    <div class="arch-flow">
+                                        <div class="arch-node">Input Claims</div><i
+                                            class="bi bi-arrow-down-short text-accent"></i>
+                                        <div class="arch-node">Data Processing</div><i
+                                            class="bi bi-arrow-down-short text-accent"></i>
+                                        <div class="arch-node highlight">AI Agents</div><i
+                                            class="bi bi-arrow-down-short text-accent"></i>
+                                        <div class="arch-node highlight">LLM Reasoning (Vertex AI)</div><i
+                                            class="bi bi-arrow-down-short text-accent"></i>
+                                        <div class="arch-node">Business Rules</div><i
+                                            class="bi bi-arrow-down-short text-accent"></i>
+                                        <div class="arch-node result">92% Validation Accuracy</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Smart Data Crafter -->
+                            <div class="system-module" onclick="toggleSystemArchitecture('sdc-arch')">
+                                <h6
+                                    class="text-accent d-flex align-items-center justify-content-between cursor-pointer">
+                                    <span><i class="bi bi-database me-2"></i> Smart Data Crafter</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </h6>
+                                <p class="small text-light-gray mt-2 mb-2">Developed a GenAI-powered data ingestion
+                                    accelerator using Azure OpenAI for automated data preparation and RDBMS ingestion.
+                                </p>
+                                <div class="tech-tags mb-3">
+                                    <span class="tech-tag">Azure OpenAI</span><span
+                                        class="tech-tag">DynamoDB</span><span class="tech-tag">Cosmos DB</span><span
+                                        class="tech-tag">LLM Schema Inference</span>
+                                </div>
+                                <div id="sdc-arch" class="system-architecture d-none p-3 rounded-3 mt-3">
+                                    <div class="arch-flow">
+                                        <div class="arch-node">Heterogeneous Data (SharePoint, CSV, DBs)</div><i
+                                            class="bi bi-arrow-down-short text-accent"></i>
+                                        <div class="arch-node highlight">LLM Schema Inference</div><i
+                                            class="bi bi-arrow-down-short text-accent"></i>
+                                        <div class="arch-node">Data Preparation & Mapping</div><i
+                                            class="bi bi-arrow-down-short text-accent"></i>
+                                        <div class="arch-node result">RDBMS Ingestion</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DRDO -->
+                <div class="timeline-item row">
+                    <div class="col-md-5 text-md-end timeline-date pe-md-5">
+                        <h4 class="text-white">Sept 2023 - Nov 2023</h4>
+                        <p class="text-accent font-monospace">Hyderabad, Telangana</p>
+                    </div>
+                    <div class="col-md-2 timeline-marker d-none d-md-flex justify-content-center">
+                        <div class="marker"></div>
+                    </div>
+                    <div class="col-md-5 timeline-content ps-md-5 mb-5">
+                        <div class="glass-panel p-4 rounded-4">
+                            <h3 class="h5 text-white">Intern</h3>
+                            <h6 class="text-accent mb-3">DRDO | PThreads, C++</h6>
+                            <p class="small text-light-gray">Developed a TCP/IP-based chatroom application using
+                                client-server architecture with thread synchronization for real-time communication up to
+                                10 users simultaneously.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SmartKnower -->
+                <div class="timeline-item row">
+                    <div class="col-md-5 text-md-end timeline-date pe-md-5">
+                        <h4 class="text-white">Apr 2022 - May 2022</h4>
+                        <p class="text-accent font-monospace">Remote</p>
+                    </div>
+                    <div class="col-md-2 timeline-marker d-none d-md-flex justify-content-center">
+                        <div class="marker"></div>
+                    </div>
+                    <div class="col-md-5 timeline-content ps-md-5 mb-5">
+                        <div class="glass-panel p-4 rounded-4">
+                            <h3 class="h5 text-white">Intern</h3>
+                            <h6 class="text-accent mb-3">SmartKnower | Python</h6>
+                            <p class="small text-light-gray">Developed a voice-based gender classification system
+                                utilizing deep learning techniques (DNN with Keras) achieving 99% classification
+                                accuracy. Used Portaudio for audio interfacing.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-section">
+        <div class="container">
+            <div class="section-header mb-5">
+                <h2 class="display-5 fw-bold text-white">Projects<span class="text-accent">.</span></h2>
+            </div>
+
+            <div class="row g-4">
+                <!-- Suicide Post Detection -->
+                <div class="col-md-6 project-col">
+                    <div class="project-card glass-panel rounded-4 overflow-hidden h-100 position-relative">
+                        <div class="project-image-wrapper">
+                            <!-- Placeholder -->
+                            <div class="project-placeholder">
+                                <i class="bi bi-shield-check display-1 text-accent"></i>
+                                <img src="assets/images/projects/suicide-detection.png" alt="Suicide Post Detection"
+                                    class="project-img" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                        <div class="project-content p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h3 class="h4 text-white mb-0">Suicide Post Detection</h3>
+                                <span class="badge bg-dark border border-secondary text-accent font-monospace">Feb - Apr
+                                    2024</span>
+                            </div>
+                            <p class="text-accent small mb-3">Python | NLP | Keras | TensorFlow | RNN-LSTM</p>
+                            <p class="text-light-gray mb-4">NLP preprocessing to reduce dataset size by 2.3x. Custom
+                                RNN-LSTM architecture implementation.</p>
+
+                            <div class="project-metrics d-flex gap-3 mb-4">
+                                <div class="metric text-center">
+                                    <h4 class="text-accent mb-0">92.6%</h4>
+                                    <span class="small text-accent text-uppercase">Accuracy</span>
+                                </div>
+                                <div class="metric text-center">
+                                    <h4 class="text-white mb-0">2.3x</h4>
+                                    <span class="small text-accent text-uppercase">Efficiency gain</span>
+                                </div>
+                            </div>
+
+                            <a href="#" class="btn btn-outline-accent btn-sm"><i class="bi bi-github me-2"></i>Source
+                                Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather App -->
+                <div class="col-md-6 project-col">
+                    <div class="project-card glass-panel rounded-4 overflow-hidden h-100 position-relative">
+                        <div class="project-image-wrapper">
+                            <!-- Placeholder -->
+                            <div class="project-placeholder">
+                                <i class="bi bi-cloud-sun display-1 text-accent"></i>
+                                <img src="assets/images/projects/weather.png" alt="API Weather App" class="project-img"
+                                    onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                        <div class="project-content p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h3 class="h4 text-white mb-0">API Weather App</h3>
+                                <span class="badge bg-dark border border-secondary text-accent font-monospace">Jul - Oct
+                                    2023</span>
+                            </div>
+                            <p class="text-accent small mb-3">JavaScript | HTML/CSS | Bootstrap | ThunderClient</p>
+                            <p class="text-light-gray mb-4">Web application fetching real-time location weather data via
+                                API calls. Responsive frontend built with Bootstrap framework.</p>
+
+                            <a href="#" class="btn btn-outline-accent btn-sm"><i class="bi bi-github me-2"></i>Source
+                                Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="py-section bg-darker position-relative overflow-hidden">
+        <div class="grid-bg"></div>
+        <div class="container position-relative z-1">
+            <div class="section-header mb-5 text-center">
+                <h2 class="display-5 fw-bold text-white">Research Lab<span class="text-accent">.</span></h2>
+                <p class="text-accent font-monospace">Computer Vision & Deep Learning Architectures</p>
+            </div>
+
+            <div class="row gy-5">
+                <!-- DR Detection -->
+                <div class="col-12">
+                    <div class="research-panel glass-panel p-4 p-md-5 rounded-4">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 mb-4 mb-lg-0">
+                                <h3 class="h3 text-white mb-2">Diabetic Retinopathy Detection</h3>
+                                <p class="text-accent font-monospace small mb-4">UNET vs Stacked UNET | Sept 2023 - Sept
+                                    2024</p>
+                                <p class="text-light-gray">
+                                    Developed a system using UNET and 2 Stacked UNET architectures to enhance
+                                    early-stage diagnosis from retinal images. Utilized OpenCV and Albumentations for
+                                    robust preprocessing.
+                                </p>
+                                <div class="tech-tags mt-3">
+                                    <span class="tech-tag">Python</span>
+                                    <span class="tech-tag">TensorFlow/Keras</span>
+                                    <span class="tech-tag">OpenCV</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-5 offset-lg-1">
+                                <div class="research-visual performance-chart">
+                                    <div class="chart-bar-group">
+                                        <span class="chart-label text-accent small">Standard UNET</span>
+                                        <div class="chart-bar bg-secondary" style="width: 80%" data-value="92.7%"></div>
+                                        <span class="chart-value text-white">92.7%</span>
+                                    </div>
+                                    <div class="chart-bar-group mt-3">
+                                        <span class="chart-label text-accent small">Stacked UNET</span>
+                                        <div class="chart-bar bg-accent" style="width: 95%" data-value="93.2%"></div>
+                                        <span class="chart-value text-accent fw-bold">93.2%</span>
+                                    </div>
+                                    <p class="text-center small text-accent mt-3 mb-0">Accuracy Improvement Tracking</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trajectory Tracking -->
+                <div class="col-12">
+                    <div class="research-panel glass-panel p-4 p-md-5 rounded-4">
+                        <div class="row align-items-center flex-lg-row-reverse">
+                            <div class="col-lg-6 mb-4 mb-lg-0">
+                                <h3 class="h3 text-white mb-2">Trajectory Tracking System</h3>
+                                <p class="text-accent font-monospace small mb-4">Real-time UAV Video Prediction | Sept
+                                    2024 - Sept 2025</p>
+                                <p class="text-light-gray">
+                                    Predicting the next position of a vehicle in real-time from UAV feeds. Combines
+                                    state-of-the-art object detection (YOLOv8) with object tracking (DeepSORT) and
+                                    sequential prediction (LSTM-RNN).
+                                </p>
+                                <p class="small text-accent">Trained on the HCMC real-life database.</p>
+                            </div>
+                            <div class="col-lg-5 offset-lg-1">
+                                <div class="research-visual trajectory-flow">
+                                    <div class="flow-box">UAV Video Feed</div>
+                                    <div class="flow-connector"></div>
+                                    <div class="flow-box bg-dark text-white border-accent">YOLO v8 <span
+                                            class="d-block small text-accent">Detection</span></div>
+                                    <div class="flow-connector"></div>
+                                    <div class="flow-box bg-dark text-white border-accent">DeepSORT <span
+                                            class="d-block small text-accent">Tracking</span></div>
+                                    <div class="flow-connector"></div>
+                                    <div class="flow-box highlight-box">LSTM-RNN <span
+                                            class="d-block small text-dark fw-bold">9th Frame Prediction</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-section">
+        <div class="container">
+            <div class="section-header mb-5 text-center">
+                <h2 class="display-5 fw-bold text-white">Technical Ecosystem<span class="text-accent">.</span></h2>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- GenAI / LLM -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-category glass-panel p-4 rounded-4 text-center h-100">
+                        <div class="skill-icon-wrapper mb-3 mx-auto">
+                            <i class="bi bi-robot text-accent display-4"></i>
+                        </div>
+                        <h4 class="text-white mb-3">GenAI & LLMs</h4>
+                        <div class="skill-tags d-flex flex-wrap justify-content-center gap-2">
+                            <span class="skill-tag">LLMs</span>
+                            <span class="skill-tag">Prompt Engineering</span>
+                            <span class="skill-tag">RAG</span>
+                            <span class="skill-tag">Embeddings</span>
+                            <span class="skill-tag">Vector Databases</span>
+                            <span class="skill-tag">AI Agents</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI / ML -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-category glass-panel p-4 rounded-4 text-center h-100">
+                        <div class="skill-icon-wrapper mb-3 mx-auto">
+                            <i class="bi bi-cpu-fill text-accent display-4"></i>
+                        </div>
+                        <h4 class="text-white mb-3">AI / ML</h4>
+                        <div class="skill-tags d-flex flex-wrap justify-content-center gap-2">
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Deep Learning</span>
+                            <span class="skill-tag">NLP</span>
+                            <span class="skill-tag">Computer Vision</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cloud & Platforms -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-category glass-panel p-4 rounded-4 text-center h-100">
+                        <div class="skill-icon-wrapper mb-3 mx-auto">
+                            <i class="bi bi-cloud-fill text-accent display-4"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Cloud & Platforms</h4>
+                        <div class="skill-tags d-flex flex-wrap justify-content-center gap-2">
+                            <span class="skill-tag">Google Cloud</span>
+                            <span class="skill-tag">Vertex AI</span>
+                            <span class="skill-tag">Azure</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">BigQuery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-category glass-panel p-4 rounded-4 text-center h-100">
+                        <div class="skill-icon-wrapper mb-3 mx-auto">
+                            <i class="bi bi-code-slash text-accent display-4"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Languages</h4>
+                        <div class="skill-tags d-flex flex-wrap justify-content-center gap-2">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C/C++</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frameworks -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-category glass-panel p-4 rounded-4 text-center h-100">
+                        <div class="skill-icon-wrapper mb-3 mx-auto">
+                            <i class="bi bi-braces-asterisk text-accent display-4"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Frameworks</h4>
+                        <div class="skill-tags d-flex flex-wrap justify-content-center gap-2">
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">PyTorch</span>
+                            <span class="skill-tag">Scikit-learn</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="skill-category glass-panel p-4 rounded-4 text-center h-100">
+                        <div class="skill-icon-wrapper mb-3 mx-auto">
+                            <i class="bi bi-tools text-accent display-4"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Developer Tools</h4>
+                        <div class="skill-tags d-flex flex-wrap justify-content-center gap-2">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Visual Studio</span>
+                            <span class="skill-tag">PyCharm</span>
+                            <span class="skill-tag">IntelliJ</span>
+                            <span class="skill-tag">Anaconda</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Achievements Section -->
+    <section id="certifications" class="py-section bg-darker">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Certifications -->
+                <div class="col-lg-6">
+                    <div class="section-header mb-4">
+                        <h3 class="h3 fw-bold text-white mb-0">Certifications</h3>
+                    </div>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="cert-card glass-panel p-3 rounded-3 d-flex align-items-center">
+                            <i class="bi bi-microsoft text-accent fs-3 me-3"></i>
+                            <div>
+                                <h5 class="text-white mb-1 h6">Azure Administrator Associate</h5>
+                                <span class="small text-accent">Microsoft</span>
+                            </div>
+                        </div>
+                        <div class="cert-card glass-panel p-3 rounded-3 d-flex align-items-center">
+                            <i class="bi bi-amazon text-warning fs-3 me-3"></i>
+                            <div>
+                                <h5 class="text-white mb-1 h6">AWS Cloud Practitioner</h5>
+                                <span class="small text-accent">Amazon Web Services</span>
+                            </div>
+                        </div>
+                        <div class="cert-card glass-panel p-3 rounded-3 d-flex align-items-center">
+                            <i class="bi bi-award text-accent fs-3 me-3"></i>
+                            <div>
+                                <h5 class="text-white mb-1 h6">Machine Learning Course</h5>
+                                <span class="small text-accent">SmartKnower</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="col-lg-6">
+                    <div class="section-header mb-4">
+                        <h3 class="h3 fw-bold text-white mb-0">Beyond Code</h3>
+                    </div>
+                    <div class="achievements-timeline ms-3 border-start border-secondary ps-4 pt-2">
+                        <div class="achievement-item position-relative mb-4">
+                            <div class="achievement-dot"></div>
+                            <h5 class="text-white h6 mb-1">Math Olympiad & RMO</h5>
+                            <p class="text-accent small">Won 3rd position at school level. Represented school in second
+                                level of RMO.</p>
+                        </div>
+                        <div class="achievement-item position-relative mb-4">
+                            <div class="achievement-dot"></div>
+                            <h5 class="text-white h6 mb-1">Chess Competitions</h5>
+                            <p class="text-accent small">Represented school in multiple district level tournaments and
+                                SFA (Sports For All).</p>
+                        </div>
+                        <div class="achievement-item position-relative mb-0">
+                            <div class="achievement-dot"></div>
+                            <h5 class="text-white h6 mb-1">Debate Team</h5>
+                            <p class="text-accent small">Part of the school debate team, representing in interschool
+                                competitions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-section position-relative overflow-hidden min-vh-100 d-flex align-items-center">
+        <div class="contact-bg-glow"></div>
+        <div class="container text-center position-relative z-1">
+            <h2 class="display-3 fw-bold text-white mb-3">Have a system worth building?</h2>
+            <p class="lead text-light-gray mb-5 max-w-2xl mx-auto">
+                Whether it's deploying Agentic AI, architecting cloud pipelines, or solving complex engineering
+                problems, I'm ready to collaborate.
+            </p>
+
+            <a href="mailto:krishnannavaneetha467@gmail.com"
+                class="btn btn-accent btn-lg px-5 py-3 fs-5 mb-5 cta-pulse">
+                Initialize Contact <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+            <div class="contact-details d-flex justify-content-center gap-4 flex-wrap mt-4">
+                <a href="mailto:krishnannavaneetha467@gmail.com" class="contact-link">
+                    <div class="glass-icon-box"><i class="bi bi-envelope"></i></div>
+                    <span>krishnannavaneetha467@gmail.com</span>
+                </a>
+                <a href="tel:+916301084493" class="contact-link">
+                    <div class="glass-icon-box"><i class="bi bi-phone"></i></div>
+                    <span>+91 6301084493</span>
+                </a>
+            </div>
+
+            <div class="social-links-lg mt-5 pt-4 border-top border-secondary d-flex justify-content-center gap-4">
+                <a href="https://github.com/Archangel0007" target="_blank" class="social-btn"><i
+                        class="bi bi-github"></i> GitHub</a>
+                <a href="https://linkedin.in/navaneetha-krishnan-s" target="_blank" class="social-btn"><i
+                        class="bi bi-linkedin"></i> LinkedIn</a>
+            </div>
+        </div>
+
+        <footer class="position-absolute bottom-0 w-100 text-center py-4">
+            <p class="text-accent small font-monospace mb-0">Designed & Engineered by S. Navaneetha Krishnan &copy; 2026
+            </p>
+        </footer>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
