@@ -27,6 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. GSAP Animations
     initAnimations();
 
+    // 6. Small, intentional interaction details
+    initInterfaceDetails();
+
 });
 
 /**
@@ -34,10 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
  */
 function toggleSystemArchitecture(id) {
     const el = document.getElementById(id);
+    if (!el) return;
+    const module = el.closest('.system-module');
     if (el.classList.contains('d-none')) {
         el.classList.remove('d-none');
-        // Simple reveal animation
-        gsap.fromTo(el, { opacity: 0, height: 0 }, { opacity: 1, height: 'auto', duration: 0.4, ease: 'power2.out' });
+        if (module) module.setAttribute('aria-expanded', 'true');
+        gsap.fromTo(el, { opacity: 0, height: 0, scaleY: 0.96, transformOrigin: 'top' }, { opacity: 1, height: 'auto', scaleY: 1, duration: 0.42, ease: 'back.out(1.25)', clearProps: 'height,transform' });
         
         // Animate nodes sequentially
         const nodes = el.querySelectorAll('.arch-node, i');
@@ -46,12 +51,82 @@ function toggleSystemArchitecture(id) {
             { opacity: 1, y: 0, stagger: 0.1, duration: 0.3, delay: 0.2 }
         );
         
-        const icon = el.previousElementSibling.querySelector('.bi-chevron-down');
+        const icon = module?.querySelector('.bi-chevron-down');
         if(icon) icon.style.transform = 'rotate(180deg)';
     } else {
-        el.classList.add('d-none');
-        const icon = el.previousElementSibling.querySelector('.bi-chevron-down');
+        if (module) module.setAttribute('aria-expanded', 'false');
+        gsap.to(el, { opacity: 0, height: 0, scaleY: 0.97, transformOrigin: 'top', duration: 0.22, ease: 'power2.in', onComplete: () => {
+            el.classList.add('d-none');
+            gsap.set(el, { clearProps: 'height,opacity,transform' });
+        }});
+        const icon = module?.querySelector('.bi-chevron-down');
         if(icon) icon.style.transform = 'rotate(0deg)';
+    }
+}
+
+/** Add restrained navigation, button, and card micro-interactions. */
+function initInterfaceDetails() {
+    const navLinks = [...document.querySelectorAll('.glass-nav .nav-link[href^="#"]')];
+    const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.system-module[role="button"]').forEach(module => {
+        module.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            const architecture = module.querySelector('.system-architecture');
+            if (architecture) toggleSystemArchitecture(architecture.id);
+        });
+    });
+
+    // Active section uses a gliding pill; the same state is reflected to assistive tech.
+    if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(entries => {
+            const visible = entries.filter(entry => entry.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (!visible) return;
+            navLinks.forEach(link => {
+                const active = link.getAttribute('href') === `#${visible.target.id}`;
+                link.classList.toggle('active', active);
+                if (active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }, { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.15, 0.4] });
+        sections.forEach(section => sectionObserver.observe(section));
+    }
+
+    // Magnetic movement stays small and only runs for precise pointer devices.
+    if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.hero-actions .btn').forEach(button => {
+            button.addEventListener('pointermove', event => {
+                const rect = button.getBoundingClientRect();
+                const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
+                const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
+                button.style.setProperty('--mag-x', `${dx * 5}px`);
+                button.style.setProperty('--mag-y', `${dy * 4}px`);
+                button.classList.add('is-magnetic');
+            });
+            button.addEventListener('pointerleave', () => {
+                button.style.setProperty('--mag-x', '0px');
+                button.style.setProperty('--mag-y', '0px');
+                button.classList.remove('is-magnetic');
+            });
+        });
+
+        // Gentle velocity tilt adds depth to project cards without affecting layout.
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('pointermove', event => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+                card.style.setProperty('--tilt-x', `${(0.5 - y) * 2.2}deg`);
+                card.style.setProperty('--tilt-y', `${(x - 0.5) * 2.2}deg`);
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--tilt-x', '0deg');
+                card.style.setProperty('--tilt-y', '0deg');
+            });
+        });
     }
 }
 
@@ -59,6 +134,7 @@ function toggleSystemArchitecture(id) {
  * Initialize GSAP Scroll Animations
  */
 function initAnimations() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     
     // Hero Elements
     gsap.from('.hero-content > *', {
@@ -90,7 +166,7 @@ function initAnimations() {
             trigger: '.about-pipeline',
             start: "top 80%",
         },
-        opacity: 0,
+        // opacity: 0,
         y: 20,
         duration: 0.5,
         stagger: 0.1
@@ -117,7 +193,8 @@ function initAnimations() {
             start: "top 80%",
         },
         y: 50,
-        opacity: 0,
+        // opacity: 0,
+            clipPath: 'inset(0 0 12% 0 round 18px)',
         duration: 0.6,
         stagger: 0.2,
         ease: "back.out(1.2)"
@@ -131,7 +208,8 @@ function initAnimations() {
                 start: "top 80%",
             },
             scale: 0.95,
-            opacity: 0,
+            // opacity: 0,
+            clipPath: 'inset(0 0 8% 0 round 22px)',
             duration: 0.8,
             ease: "power2.out"
         });
@@ -143,7 +221,7 @@ function initAnimations() {
             trigger: '#skills',
             start: "top 80%",
         },
-        y: 40,
+        // opacity: 0,
         duration: 0.5,
         stagger: 0.1
     });
